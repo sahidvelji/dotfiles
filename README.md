@@ -6,17 +6,17 @@ and Homebrew (system packages).
 
 ## How it works
 
-- Each top-level directory is a mise
-  [dotfile group](https://mise.jdx.dev/dotfiles/groups.html)
-  deployed into the matching dot-directory:
+Each top-level directory is a mise
+[dotfile group](https://mise.jdx.dev/dotfiles/groups.html)
+deployed into the matching dot-directory:
 
-  | Repo               | Target                 |
-  | ------------------ | ---------------------- |
-  | `config/`          | `~/.config`            |
-  | `local/`           | `~/.local`             |
-  | `claude/`          | `~/.claude`            |
-  | `zshenv`           | `~/.zshenv`            |
-  | `config/zsh/zshrc` | `~/.config/zsh/.zshrc` |
+| Repo               | Target                 |
+| ------------------ | ---------------------- |
+| `config/`          | `~/.config`            |
+| `local/`           | `~/.local`             |
+| `claude/`          | `~/.claude`            |
+| `zshenv`           | `~/.zshenv`            |
+| `config/zsh/zshrc` | `~/.config/zsh/.zshrc` |
 
 - `mise dot apply` reads the groups and `[dotfiles]`
   in the global mise config, `config/mise/config.toml`,
