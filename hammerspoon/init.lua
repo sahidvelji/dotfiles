@@ -1,8 +1,6 @@
--- The `hs` command, which zeg's mise postinstall uses to reload this config
--- after an upgrade: hs.ipc lets it reach Hammerspoon, and cliInstall puts it
--- on PATH under Homebrew's prefix, which needs no sudo (a no-op once there).
+-- Lets the `hs` command (installed by the Homebrew cask) reach Hammerspoon;
+-- zeg's mise postinstall uses it to reload this config after an upgrade.
 require("hs.ipc")
-hs.ipc.cliInstall("/opt/homebrew")
 
 -- zeg dictation. zeg's mise postinstall links Zeg.spoon into Spoons/,
 -- and the Spoon finds zeg on the login shell's PATH.
