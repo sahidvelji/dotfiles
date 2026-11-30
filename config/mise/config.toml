@@ -163,3 +163,15 @@ dir = "{{cwd}}"
 "github:seachicken/gh-poi" = { version = "latest", bin = "gh-poi" }
 "go:golang.org/x/tools/cmd/deadcode" = "latest"
 "go:golang.org/x/vuln/cmd/govulncheck" = "latest"
+
+# zeg, my dictation tool: the postinstall links its Spoon into Hammerspoon
+# and reloads it, so the Spoon always matches the installed binary.
+# No release-age delay, so a fresh release can be tested at once.
+[tools."packslip:github.com/sahidvelji/zeg"]
+version = "latest"
+minimum_release_age = "0s"
+postinstall = '''
+mkdir -p ~/.hammerspoon/Spoons
+ln -sfn "$MISE_TOOL_INSTALL_PATH/Zeg.spoon" ~/.hammerspoon/Spoons/Zeg.spoon
+pgrep -xq Hammerspoon && hs -c 'hs.reload()' >/dev/null 2>&1 || true
+'''
