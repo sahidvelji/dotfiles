@@ -1,3 +1,8 @@
+[settings]
+# Look up these repos' releases on GitHub directly, not through mise-versions,
+# the shared mirror mise reads release lists from, which can trail a release.
+versions_host_exclude = ["sahidvelji/*"]
+
 [settings.dotfiles]
 root = "~/repos/dotfiles"
 
