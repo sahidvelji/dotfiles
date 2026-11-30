@@ -1,0 +1,3 @@
+# Hammerspoon runs Lua 5.4, but the released selene parses only Lua 5.1
+# syntax. hammerspoon.yml declares Hammerspoon's globals.
+std = "lua51+hammerspoon"

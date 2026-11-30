@@ -41,10 +41,13 @@ steps {
 
   // Lua: selene reads selene.toml from its working directory.
   ["selene"] = (Builtins.selene) {
-    exclude = "config/nvim/**"
+    exclude = List("config/nvim/**", "hammerspoon/**")
   }
   ["selene-nvim"] = (Builtins.selene) {
     dir = "config/nvim"
+  }
+  ["selene-hammerspoon"] = (Builtins.selene) {
+    dir = "hammerspoon"
   }
   ["stylua"] = Builtins.stylua
 

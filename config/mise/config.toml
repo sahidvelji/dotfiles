@@ -29,6 +29,10 @@ target = "~/.local"
 root = "claude"
 target = "~/.claude"
 
+[dotfile_groups.hammerspoon]
+root = "hammerspoon"
+target = "~/.hammerspoon"
+
 [dotfiles]
 # ~/.zshenv is the zsh bootstrap: it sets ZDOTDIR + XDG so the rest of the
 # config loads from ~/.config/zsh. A relative source would resolve from
@@ -164,9 +168,6 @@ dir = "{{cwd}}"
 "go:golang.org/x/tools/cmd/deadcode" = "latest"
 "go:golang.org/x/vuln/cmd/govulncheck" = "latest"
 
-# zeg, my dictation tool: the postinstall links its Spoon into Hammerspoon
-# and reloads it, so the Spoon always matches the installed binary.
-# No release-age delay, so a fresh release can be tested at once.
 [tools."packslip:github.com/sahidvelji/zeg"]
 version = "latest"
 minimum_release_age = "0s"
