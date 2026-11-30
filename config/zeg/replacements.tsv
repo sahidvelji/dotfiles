@@ -1,0 +1,6 @@
+# heard<TAB>meant. Phrase rules match whole words anywhere, ignoring case,
+# so add one only once zeg's history shows the miss,
+# and only for a phrase that ordinary speech never uses.
+dynamo db	DynamoDB
+golang ci lint	golangci-lint
+hammer spoon	Hammerspoon

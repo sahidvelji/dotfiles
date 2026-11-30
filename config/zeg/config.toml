@@ -1,0 +1,8 @@
+#:schema https://raw.githubusercontent.com/sahidvelji/zeg/main/schemas/config.schema.json
+
+locale = "en-CA"
+# Costs about half a second of startup,
+# but transcribes jargon better and keeps the mic usable during video calls.
+voice_processing = true
+# Names as System Settings > Sound shows them, most preferred first.
+microphones = ["MacBook Air Microphone"]
