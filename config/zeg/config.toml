@@ -5,4 +5,4 @@ locale = "en-CA"
 # but transcribes jargon better and keeps the mic usable during video calls.
 voice_processing = true
 # Names as System Settings > Sound shows them, most preferred first.
-microphones = ["MacBook Air Microphone"]
+microphones = ["Antlion USB Microphone", "MacBook Air Microphone"]
