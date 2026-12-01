@@ -185,6 +185,6 @@ review-pr() {
   print -r -- "$owner_repo $(git rev-parse HEAD)" >"$(git rev-parse --absolute-git-dir)/review-pr-repo" || return
   # The session name becomes the terminal title, telling parallel reviews apart.
   claude --name "review $repo#$number" \
-    "/code-review xhigh https://github.com/$owner_repo/pull/$number"
+    "/code-review high https://github.com/$owner_repo/pull/$number"
 }
 alias rp="review-pr"
