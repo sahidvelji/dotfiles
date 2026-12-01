@@ -1,5 +1,7 @@
 #:schema https://raw.githubusercontent.com/sahidvelji/zeg/main/schemas/config.schema.json
 
+# This Mac runs zeg to test it; Wispr Flow does the day-to-day dictation,
+# so this config and replacements.tsv exist to exercise zeg.
 locale = "en-CA"
 # Costs about half a second of startup,
 # but transcribes jargon better and keeps the mic usable during video calls.
