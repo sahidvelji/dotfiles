@@ -18,7 +18,6 @@ credential_command = "gh auth token"
 # Each group links every file under its root into the target and leaves
 # unmanaged files there alone, such as Claude Code's runtime state in ~/.claude.
 [dotfile_groups.config]
-root = "config"
 target = "~/.config"
 
 # Repo copies of dotfiles drop the leading dot. .editorconfig lists the zsh
@@ -27,15 +26,12 @@ target = "~/.config"
 "~/.config/zsh/.zshrc" = { source = "zsh/zshrc" }
 
 [dotfile_groups.local]
-root = "local"
 target = "~/.local"
 
 [dotfile_groups.claude]
-root = "claude"
 target = "~/.claude"
 
 [dotfile_groups.hammerspoon]
-root = "hammerspoon"
 target = "~/.hammerspoon"
 
 [dotfiles]
