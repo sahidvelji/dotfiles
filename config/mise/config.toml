@@ -46,7 +46,7 @@ login_shell = "/bin/zsh"
 
 # macOS preferences — only values that differ from stock macOS are declared.
 
-[bootstrap.macos.dock]
+[bootstrap.settings.macos.dock]
 orientation = "left"
 tilesize = 20
 mru_spaces = false  # fixed Space order — keeps Ctrl+1/2/3 stable
@@ -66,7 +66,7 @@ apps = [
 
 # Additive: apps not listed here stay in Open at Login. This is the one list of
 # what starts at login.
-[bootstrap.macos.login_items]
+[bootstrap.settings.macos.login_items]
 apps = [
   "/Applications/Bitwarden.app",
   "/Applications/Rectangle.app",
@@ -78,20 +78,20 @@ apps = [
   "/Applications/Hammerspoon.app",
 ]
 
-[bootstrap.macos.finder]
+[bootstrap.settings.macos.finder]
 show_all_files = true
 preferred_view_style = "list"
 
-[bootstrap.macos.trackpad]
+[bootstrap.settings.macos.trackpad]
 tap_to_click = true
 
-[bootstrap.macos.defaults."com.apple.dock"]
+[bootstrap.settings.macos.defaults."com.apple.dock"]
 launchanim = false  # no bounce on app launch
 "minimize-to-application" = true  # minimized windows tuck into app icon
 "wvous-br-corner" = 0  # bottom-right ships as Quick Note; 0 = no-op
 "wvous-br-modifier" = 0  # no modifier held
 
-[bootstrap.macos.defaults.NSGlobalDomain]
+[bootstrap.settings.macos.defaults.NSGlobalDomain]
 AppleShowAllExtensions = true  # Finder shows every extension
 AppleInterfaceStyle = "Dark"  # force dark mode
 AppleShowScrollBars = "Always"  # scrollbars always visible
@@ -105,24 +105,24 @@ AppleICUForce24HourTime = true  # 24-hour clock everywhere
 InitialKeyRepeat = 25.0  # delay before a held key repeats
 KeyRepeat = 2.0  # fastest repeat once held
 
-[bootstrap.macos.defaults."com.apple.AppleMultitouchTrackpad"]
+[bootstrap.settings.macos.defaults."com.apple.AppleMultitouchTrackpad"]
 TrackpadRightClick = true  # two-finger secondary click (built-in trackpad)
 
-[bootstrap.macos.defaults."com.apple.driver.AppleBluetoothMultitouch.trackpad"]
+[bootstrap.settings.macos.defaults."com.apple.driver.AppleBluetoothMultitouch.trackpad"]
 TrackpadRightClick = true  # same, for Bluetooth trackpads
 
-[bootstrap.macos.defaults."com.apple.finder"]
+[bootstrap.settings.macos.defaults."com.apple.finder"]
 NewWindowTarget = "PfAF"  # new Finder windows open at Recents
 
-[bootstrap.macos.defaults."com.apple.menuextra.clock"]
+[bootstrap.settings.macos.defaults."com.apple.menuextra.clock"]
 ShowSeconds = true  # stock macOS hides seconds
 
-[bootstrap.macos.defaults."com.apple.HIToolbox"]
+[bootstrap.settings.macos.defaults."com.apple.HIToolbox"]
 AppleFnUsageType = 0  # Fn/Globe key does nothing (stock shows Emoji & Symbols)
 
 # Rectangle (cask). App preferences belong here, not as a symlinked plist —
 # cfprefsd caches those.
-[bootstrap.macos.defaults."com.knollsoft.Rectangle"]
+[bootstrap.settings.macos.defaults."com.knollsoft.Rectangle"]
 # Rectangle's own "Launch on login" checkbox. Login is handled by
 # login_items above; this only keeps the checkbox in agreement.
 launchOnLogin = true
@@ -136,14 +136,14 @@ reflowTodo = { keyCode = 45, modifierFlags = 786432 }  # ⌃⌥N
 
 # `-currentHost` preference: stored per machine, so it is invisible to the
 # plain domains above and needs the explicit-entry form.
-[[bootstrap.macos.defaults_entries]]
+[[bootstrap.settings.macos.defaults_entries]]
 domain = "NSGlobalDomain"
 key = "com.apple.mouse.tapBehavior"
 host = "current"
 value = 1  # system-wide tap-to-click ("mouse" is legacy naming)
 
 # Menu-bar battery percentage — a per-host Control Center preference.
-[[bootstrap.macos.defaults_entries]]
+[[bootstrap.settings.macos.defaults_entries]]
 domain = "com.apple.controlcenter"
 key = "BatteryShowPercentage"
 host = "current"

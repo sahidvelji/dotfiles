@@ -23,7 +23,7 @@ deployed into the matching dot-directory:
   and creates the symlinks
   (each group walks its directory recursively,
   linking every leaf file into the target)
-- The same config declares macOS preferences under `[bootstrap.macos]`
+- The same config declares macOS preferences under `[bootstrap.settings.macos]`
 - Homebrew packages live in `config/homebrew/Brewfile`
   and install via `mise run install:brew`
 - `mise.toml` pins the lint tools,
@@ -163,13 +163,13 @@ After removing a whole group,
 
 Preferences live in `config/mise/config.toml` alongside the dotfile groups,
 in three spellings:
-friendly sections (`[bootstrap.macos.dock]`, `.finder`, `.trackpad`)
+friendly sections (`[bootstrap.settings.macos.dock]`, `.finder`, `.trackpad`)
 for common settings;
-raw domains (`[bootstrap.macos.defaults."<domain>"]`) for everything else,
+raw domains (`[bootstrap.settings.macos.defaults."<domain>"]`) for everything else,
 third-party apps included;
-and `[[bootstrap.macos.defaults_entries]]` for `defaults -currentHost`
+and `[[bootstrap.settings.macos.defaults_entries]]` for `defaults -currentHost`
 preferences, which are scoped to one machine rather than the user account.
-`[bootstrap.macos.login_items]` lists the apps that open at login;
+`[bootstrap.settings.macos.login_items]` lists the apps that open at login;
 it only adds entries, so apps that register themselves are left alone.
 
 ```bash
