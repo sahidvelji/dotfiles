@@ -150,12 +150,12 @@ review-pr() {
   # ~/repos is keyed by repo name alone, so an existing clone may belong to a
   # same-named repo under another owner. Any remote counts: on a fork clone the
   # base repo is `upstream`, not origin.
-  git -C "$dir" remote --verbose |
+  if ! git -C "$dir" remote --verbose |
     grep --quiet --ignore-case --extended-regexp \
-      "github\.com[:/]${owner_repo//./\\.}(\.git)?[[:space:]]" || {
+      "github\.com[:/]${owner_repo//./\\.}(\.git)?[[:space:]]"; then
     print -u2 "review-pr: $dir has no remote for $owner_repo"
     return 1
-  }
+  fi
   cd "$dir" || return
 
   # A worktree whose directory was deleted stays registered and blocks re-adding
