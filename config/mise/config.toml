@@ -149,6 +149,15 @@ key = "BatteryShowPercentage"
 host = "current"
 value = true
 
+# mise cannot turn FileVault on; status and bootstrap fail while it is off.
+[bootstrap.settings.macos.expect]
+filevault = true
+
+# Application Firewall on, and no replies to pings or probes of closed ports.
+[bootstrap.macos.firewall]
+state = "enabled"
+stealth_mode = true
+
 # Dock and Control Center re-read these only on relaunch, and mise never kills
 # apps itself.
 [bootstrap.hooks.post-defaults]
