@@ -82,6 +82,7 @@ brew "zsh-history-substring-search"
 brew "zsh-syntax-highlighting"
 brew "raine/claude-history/claude-history", trusted: true
 cask "bitwarden"
+cask "blackhole-2ch"
 cask "chatgpt"
 cask "claude"
 cask "claude-code@latest"
