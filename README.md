@@ -206,6 +206,9 @@ Dock and Control Center changes need a relaunch:
 `[bootstrap.hooks.post-defaults]` runs `killall Dock ControlCenter` after every
 `mise bootstrap`; after a standalone `apply`, run it yourself.
 
+Rex reads its settings only at launch,
+so apply them with Rex quit, or restart it afterwards.
+
 Rex's terminal theme is the one setting set by hand.
 Rex stores an imported theme as a data blob under a random ID,
 so it can't be declared as a default.
