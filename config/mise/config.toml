@@ -152,6 +152,8 @@ reflowTodo = { keyCode = 45, modifierFlags = 786432 }  # ⌃⌥N
 # Agents label their session after the task. Rex writes the matching flag into
 # the agent hook in claude/settings.json when this changes.
 "rex.agents.names-sessions" = true
+# Remote Control: `rex -C <client> do client.…` can drive the app.
+"rex.client.remoteControl" = true
 
 # `-currentHost` preference: stored per machine, so it is invisible to the
 # plain domains above and needs the explicit-entry form.

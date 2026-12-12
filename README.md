@@ -213,8 +213,7 @@ Rex's terminal theme is the one setting set by hand.
 Rex stores an imported theme as a data blob under a random ID,
 so it can't be declared as a default.
 To match Ghostty's theme on a new machine,
-turn on Remote Control in Rex's Settings under General
-and import the theme file, naming the Rex app's label from `rex client ls`:
+import the theme file, naming the Rex app's label from `rex client ls`:
 
 ```bash
 rex -C <label> do client.theme.import \
