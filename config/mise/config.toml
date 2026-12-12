@@ -140,6 +140,15 @@ reflowTodo = { keyCode = 45, modifierFlags = 786432 }  # ⌃⌥N
 # Cursor Blink Speed: Off, which Rex stores as a 0 ms preset interval.
 "Workspace.terminalCursorBlinkIntervalMilliseconds" = 0
 "Workspace.terminalCursorBlinkUsesCustomInterval" = false
+"Workspace.terminalCopyOnSelect" = true  # as Ghostty's copy-on-select
+"Workspace.tabStyle" = "vertical"  # tabs in a sidebar
+"Workspace.sidebarPosition" = "left"
+"Workspace.tabBarEdge" = "bottom"
+"Workspace.tabIconTintMode" = "off"
+"Workspace.activityGrouping" = "priority"  # tabs needing attention sort first
+# Agents label their session after the task. Rex writes the matching flag into
+# the agent hook in claude/settings.json when this changes.
+"rex.agents.names-sessions" = true
 
 # `-currentHost` preference: stored per machine, so it is invisible to the
 # plain domains above and needs the explicit-entry form.
