@@ -1,0 +1,2 @@
+# rex.yml declares the `rex` global that Rex gives init.lua.
+std = "lua51+rex"

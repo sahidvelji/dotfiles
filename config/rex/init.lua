@@ -1,0 +1,5 @@
+-- Scrolling (from Ghostty)
+rex.bind("alt+d", "client.scroll.pages", { count = 0.5 })
+rex.bind("alt+u", "client.scroll.pages", { count = -0.5 })
+rex.bind("alt+j", "client.scroll.lines", { count = 1 })
+rex.bind("alt+k", "client.scroll.lines", { count = -1 })

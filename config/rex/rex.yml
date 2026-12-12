@@ -1,0 +1,5 @@
+# selene's standard library for Rex's init.lua: its `rex` global.
+name: rex
+globals:
+  rex:
+    any: true
