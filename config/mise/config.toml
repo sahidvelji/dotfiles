@@ -134,6 +134,13 @@ moveCursorAcrossDisplays = 2  # don't drag the cursor along to another display
 toggleTodo = { keyCode = 11, modifierFlags = 786432 }  # ⌃⌥B
 reflowTodo = { keyCode = 45, modifierFlags = 786432 }  # ⌃⌥N
 
+# Rex (cask). Its app settings live here; ~/.config/rex/init.lua holds only
+# key bindings and resume rules.
+[bootstrap.settings.macos.defaults."com.superlogical.rex"]
+# Cursor Blink Speed: Off, which Rex stores as a 0 ms preset interval.
+"Workspace.terminalCursorBlinkIntervalMilliseconds" = 0
+"Workspace.terminalCursorBlinkUsesCustomInterval" = false
+
 # `-currentHost` preference: stored per machine, so it is invisible to the
 # plain domains above and needs the explicit-entry form.
 [[bootstrap.settings.macos.defaults_entries]]

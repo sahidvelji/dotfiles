@@ -206,6 +206,20 @@ Dock and Control Center changes need a relaunch:
 `[bootstrap.hooks.post-defaults]` runs `killall Dock ControlCenter` after every
 `mise bootstrap`; after a standalone `apply`, run it yourself.
 
+Rex's terminal theme is the one setting set by hand.
+Rex stores an imported theme as a data blob under a random ID,
+so it can't be declared as a default.
+To match Ghostty's theme on a new machine,
+turn on Remote Control in Rex's Settings under General
+and import the theme file, naming the Rex app's label from `rex client ls`:
+
+```bash
+rex -C <label> do client.theme.import \
+  "path=/Applications/Ghostty.app/Contents/Resources/ghostty/themes/Ultra Dark"
+```
+
+The import also selects it as Rex's dark theme.
+
 ## Brewfile
 
 The `Brewfile` tracks installed Homebrew packages (taps, formulae, casks).
