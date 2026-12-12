@@ -147,6 +147,8 @@ reflowTodo = { keyCode = 45, modifierFlags = 786432 }  # ⌃⌥N
 "Workspace.tabBarEdge" = "bottom"
 "Workspace.tabIconTintMode" = "off"
 "Workspace.activityGrouping" = "priority"  # tabs needing attention sort first
+"Workspace.appIcon" = "shell"
+"Workspace.notificationPosition" = "top-right"
 # Agents label their session after the task. Rex writes the matching flag into
 # the agent hook in claude/settings.json when this changes.
 "rex.agents.names-sessions" = true
