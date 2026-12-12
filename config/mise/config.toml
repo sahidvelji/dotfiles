@@ -141,6 +141,7 @@ reflowTodo = { keyCode = 45, modifierFlags = 786432 }  # ⌃⌥N
 "Workspace.terminalCursorBlinkIntervalMilliseconds" = 0
 "Workspace.terminalCursorBlinkUsesCustomInterval" = false
 "Workspace.terminalCopyOnSelect" = true  # as Ghostty's copy-on-select
+"Workspace.terminalFontPointSize" = 12.5
 "Workspace.tabStyle" = "vertical"  # tabs in a sidebar
 "Workspace.sidebarPosition" = "left"
 "Workspace.tabBarEdge" = "bottom"
