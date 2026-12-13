@@ -18,5 +18,4 @@ git:
         --hyperlinks-file-link-format="lazygit-edit://{path}:{line}"
 update:
   method: never
-disableStartupPopups: true
 notARepository: skip
