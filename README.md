@@ -222,6 +222,21 @@ rex -C <label> do client.theme.import \
 
 The import also selects it as Rex's dark theme.
 
+## Surfingkeys
+
+The Surfingkeys Chrome extension reads its settings from
+`config/surfingkeys/surfingkeys.js`,
+symlinked to `~/.config/surfingkeys/surfingkeys.js`.
+The extension itself has to be pointed at that file once per machine:
+
+1. In `chrome://extensions`, open Surfingkeys' details
+   and turn on **Allow access to file URLs**.
+2. In the Surfingkeys options page, turn on **Advanced mode**
+   and set **Load settings from** to
+   `/Users/sahid/.config/surfingkeys/surfingkeys.js`.
+   Surfingkeys doesn't expand `~` or read `$XDG_CONFIG_HOME`,
+   so the path is typed out in full.
+
 ## Brewfile
 
 The `Brewfile` tracks installed Homebrew packages (taps, formulae, casks).
