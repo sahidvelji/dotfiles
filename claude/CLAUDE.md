@@ -9,14 +9,18 @@
   typically `.github/PULL_REQUEST_TEMPLATE.md`.
 - Always open pull requests as drafts (`gh pr create --draft`).
   Mark a PR ready for review only when I ask.
-- Keep PR bodies terse:
+- Keep PR bodies terse,
+  out of consideration for the human reader,
+  who needs only the minimum to understand the PR:
   fill the template's sections concisely,
   explain *why*, not *what*,
   and don't restate the diff or the linked issue.
   A reviewer should take it in at a glance:
   skip "Review focus"-style sections
   unless the template requires them,
-  and spell out acronyms.
+  but when one file or function carries the change,
+  name it in a sentence so the reviewer knows where to start.
+  Spell out acronyms.
   Never paste test output; say what is covered instead.
 - Keep PRs under about 400 changed lines,
   or explain in the body why the change can't be split.
