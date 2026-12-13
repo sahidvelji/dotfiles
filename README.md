@@ -229,13 +229,19 @@ The Surfingkeys Chrome extension reads its settings from
 symlinked to `~/.config/surfingkeys/surfingkeys.js`.
 The extension itself has to be pointed at that file once per machine:
 
-1. In `chrome://extensions`, open Surfingkeys' details
-   and turn on **Allow access to file URLs**.
+1. In `chrome://extensions`, turn on **Developer mode**,
+   then open Surfingkeys' details
+   and turn on **Allow User Scripts** and **Allow access to file URLs**.
 2. In the Surfingkeys options page, turn on **Advanced mode**
    and set **Load settings from** to
-   `/Users/sahid/.config/surfingkeys/surfingkeys.js`.
+   `file:///Users/sahid/.config/surfingkeys/surfingkeys.js`.
    Surfingkeys doesn't expand `~` or read `$XDG_CONFIG_HOME`,
    so the path is typed out in full.
+
+Surfingkeys reads the file when a page loads,
+so an edit only reaches pages loaded afterwards.
+If a reloaded page still behaves the old way,
+reload the extension from `chrome://extensions`.
 
 ## Brewfile
 
