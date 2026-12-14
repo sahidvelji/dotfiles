@@ -82,6 +82,9 @@ apps = [
 show_all_files = true
 preferred_view_style = "list"
 
+[bootstrap.settings.macos.keyboard]
+press_and_hold = false  # held key repeats instead of offering accents
+
 [bootstrap.settings.macos.trackpad]
 tap_to_click = true
 
@@ -104,6 +107,7 @@ AppleICUForce24HourTime = true  # 24-hour clock everywhere
 # macOS stores both as reals — an int reads back as a perpetual "Differs".
 InitialKeyRepeat = 25.0  # delay before a held key repeats
 KeyRepeat = 2.0  # fastest repeat once held
+"com.apple.trackpad.scaling" = 2.5  # tracking speed; slider runs 0.0 to 3.0
 
 [bootstrap.settings.macos.defaults."com.apple.AppleMultitouchTrackpad"]
 TrackpadRightClick = true  # two-finger secondary click (built-in trackpad)
