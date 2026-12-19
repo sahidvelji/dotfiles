@@ -1,10 +1,10 @@
 [tools]
 "aqua:Kampfkarren/selene" = "0.33.0"
 "aqua:owenlamont/ryl" = "0.30.1"
-arbitre = { version = "v3.1.0", workflow = "release-v3.yaml@refs/heads/main" }
+arbitre = "v3.1.0"
 betterleaks = "v2.0.3"
 biome = "2.6.2"
-hk = { version = "2.18.0", workflow = "release.yml" }
+hk = "2.18.0"
 pkl = "0.33.1"
 rumdl = "v0.4.2"
 shellcheck = "0.12.0"
