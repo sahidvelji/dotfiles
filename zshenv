@@ -20,7 +20,6 @@ export LANG="en_US.UTF-8"
 export VISUAL="nvim"
 export EDITOR="$VISUAL"
 export BROWSER="open"
-export TERMINAL="ghostty"
 
 # ~/ clean-up: redirect tool state/config to XDG paths.
 export LESSHISTFILE="$XDG_CACHE_HOME/less/history"

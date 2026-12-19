@@ -59,7 +59,7 @@ apps = [
   "/System/Applications/System Settings.app",
   "/Applications/Google Chrome.app",
   "/Applications/Slack.app",
-  "/Applications/Ghostty.app",
+  "/Applications/Rex.app",
   "/Applications/Claude.app",
   "/Applications/Discord.app",
 ]
@@ -73,7 +73,7 @@ apps = [
   "/Applications/Claude.app",
   "/Applications/Wispr Flow.app",
   "/Applications/Google Drive.app",
-  "/Applications/Ghostty.app",
+  "/Applications/Rex.app",
   "/Applications/Google Chrome.app",
   "/Applications/Hammerspoon.app",
 ]
