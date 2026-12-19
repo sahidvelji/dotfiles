@@ -5,6 +5,7 @@
 "~/repos/arbitre" = { url = "https://github.com/jdx/arbitre.git" }
 "~/repos/beads" = { url = "https://github.com/gastownhall/beads.git" }
 "~/repos/betterleaks" = { url = "https://github.com/betterleaks/betterleaks.git" }
+"~/repos/claude-code" = { url = "https://github.com/anthropics/claude-code.git" }
 "~/repos/cli" = { url = "https://github.com/open-feature/cli.git" }
 "~/repos/cncf-cla" = { url = "https://github.com/cncf/cla.git" }
 "~/repos/cncf-foundation" = { url = "https://github.com/cncf/foundation.git" }
@@ -14,7 +15,6 @@
 "~/repos/dotfiles" = { url = "https://github.com/sahidvelji/dotfiles.git" }
 "~/repos/example-plugin-module-linter" = { url = "https://github.com/golangci/example-plugin-module-linter.git" }
 "~/repos/fnox" = { url = "https://github.com/jdx/fnox.git" }
-"~/repos/go" = { url = "https://github.com/golang/go.git" }
 "~/repos/go-critic" = { url = "https://github.com/go-critic/go-critic.git" }
 "~/repos/go-sdk" = { url = "https://github.com/open-feature/go-sdk.git" }
 "~/repos/go-sdk-contrib" = { url = "https://github.com/open-feature/go-sdk-contrib.git" }
@@ -28,6 +28,8 @@
 "~/repos/mise" = { url = "https://github.com/jdx/mise.git" }
 "~/repos/notes" = { url = "https://github.com/sahidvelji/notes.git" }
 "~/repos/open-feature-.github" = { url = "https://github.com/open-feature/.github.git" }
+"~/repos/openfeature-cli" = { url = "https://github.com/open-feature/cli.git" }
+"~/repos/openfeature-skills" = { url = "https://github.com/open-feature/skills.git" }
 "~/repos/openfeature.dev" = { url = "https://github.com/open-feature/openfeature.dev.git" }
 "~/repos/otel-community" = { url = "https://github.com/open-telemetry/community.git" }
 "~/repos/otel-dotgithub" = { url = "https://github.com/open-telemetry/.github.git" }
@@ -39,7 +41,6 @@
 "~/repos/renovate-config" = { url = "https://github.com/jdx/renovate-config.git" }
 "~/repos/revive" = { url = "https://github.com/revive-lint/revive.git" }
 "~/repos/ryl" = { url = "https://github.com/owenlamont/ryl.git" }
-"~/repos/sahidvelji-github" = { url = "https://github.com/sahidvelji/.github.git" }
 "~/repos/sahidvelji.com" = { url = "https://github.com/sahidvelji/sahidvelji.com.git" }
 "~/repos/selene" = { url = "https://github.com/Kampfkarren/selene.git" }
 "~/repos/sigstore-rust" = { url = "https://github.com/sigstore/sigstore-rust.git" }
