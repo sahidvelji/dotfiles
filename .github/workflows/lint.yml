@@ -29,8 +29,8 @@ jobs:
         shell: bash
       - run: hk check --all
         shell: bash
-        # jactionlint's online checks query the GitHub API, so run them here
+        # arbitre's online checks query the GitHub API, so run them here
         # rather than in the local hooks.
         env:
-          JACTIONLINT_ONLINE: "1"
+          ARBITRE_ONLINE: "1"
           GITHUB_TOKEN: ${{ github.token }}
