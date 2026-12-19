@@ -2,6 +2,7 @@
 [bootstrap.repos]
 "~/repos/Surfingkeys" = { url = "https://github.com/brookhong/Surfingkeys.git" }
 "~/repos/TOMLDecoder" = { url = "https://github.com/dduan/TOMLDecoder.git" }
+"~/repos/arbitre" = { url = "https://github.com/jdx/arbitre.git" }
 "~/repos/beads" = { url = "https://github.com/gastownhall/beads.git" }
 "~/repos/betterleaks" = { url = "https://github.com/betterleaks/betterleaks.git" }
 "~/repos/cli" = { url = "https://github.com/open-feature/cli.git" }
@@ -22,7 +23,6 @@
 "~/repos/gosec" = { url = "https://github.com/securego/gosec.git" }
 "~/repos/hammerspoon" = { url = "https://github.com/Hammerspoon/hammerspoon.git" }
 "~/repos/hk" = { url = "https://github.com/sahidvelji/hk.git" }
-"~/repos/jactionlint" = { url = "https://github.com/jdx/jactionlint.git" }
 "~/repos/lesiw-tools" = { url = "https://github.com/lesiw/tools.git" }
 "~/repos/lint" = { url = "https://github.com/sahidvelji/lint.git" }
 "~/repos/mise" = { url = "https://github.com/jdx/mise.git" }
