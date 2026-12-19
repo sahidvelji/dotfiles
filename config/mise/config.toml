@@ -2,6 +2,9 @@
 # Look up these repos' releases on GitHub directly, not through mise-versions,
 # the shared mirror mise reads release lists from, which can trail a release.
 versions_host_exclude = ["sahidvelji/*"]
+# asdf and vfox plugins are third-party scripts that run as me and download
+# without verification.
+disable_backends = ["asdf", "vfox"]
 
 [settings.dotfiles]
 root = "~/repos/dotfiles"
@@ -11,9 +14,10 @@ root = "~/repos/dotfiles"
 enabled = false
 
 # gh keeps its token in the macOS Keychain, where mise cannot read it, so ask gh
-# when mise needs one.
+# when mise needs one. Asking for the requested host means a host gh has no
+# login for gets no token, rather than the github.com one.
 [settings.github]
-credential_command = "gh auth token"
+credential_command = 'gh auth token --hostname "$MISE_CREDENTIAL_HOST"'
 
 # Each group links every file under its root into the target and leaves
 # unmanaged files there alone, such as Claude Code's runtime state in ~/.claude.
