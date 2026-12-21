@@ -56,6 +56,29 @@ if command -v jq >/dev/null 2>&1; then
   } <<VALS_EOF
 $vals
 VALS_EOF
+
+  # Save the account's quota usage so agents and hooks can read it:
+  # Claude Code passes rate_limits only to the status line.
+  # Each write goes to a temporary file renamed into place, so readers never
+  # see a partial file; concurrent sessions report the same account, so
+  # whichever writes last only replaces a snapshot with a near-identical one.
+  if [ -n "$rl_5h$rl_7d" ]; then
+    state_home="${XDG_STATE_HOME:-$HOME/.local/state}"
+    state_dir="$state_home/claude"
+    [ -d "$state_home" ] || mkdir "$state_home" 2>/dev/null
+    [ -d "$state_dir" ] || mkdir "$state_dir" 2>/dev/null
+    if tmp=$(mktemp "$state_dir/.rate-limits.XXXXXX" 2>/dev/null); then
+      if printf '%s' "$json" | jq --compact-output '{
+           five_hour: .rate_limits.five_hour,
+           seven_day: .rate_limits.seven_day,
+           updated_at: (now | todate)
+         }' >"$tmp" 2>/dev/null; then
+        mv "$tmp" "$state_dir/rate-limits.json"
+      else
+        rm "$tmp"
+      fi
+    fi
+  fi
 else
   model_name=$(printf '%s' "$json" | sed -n 's/.*"display_name"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' | head -n1)
   cwd=$(printf '%s' "$json" | sed -n 's/.*"cwd"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' | head -n1)
