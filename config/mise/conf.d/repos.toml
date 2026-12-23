@@ -15,12 +15,17 @@
 "~/repos/dotfiles" = { url = "https://github.com/sahidvelji/dotfiles.git" }
 "~/repos/example-plugin-module-linter" = { url = "https://github.com/golangci/example-plugin-module-linter.git" }
 "~/repos/fnox" = { url = "https://github.com/jdx/fnox.git" }
+"~/repos/gh-aw" = { url = "https://github.com/github/gh-aw.git" }
+"~/repos/git" = { url = "https://github.com/git/git.git" }
 "~/repos/go-critic" = { url = "https://github.com/go-critic/go-critic.git" }
 "~/repos/go-sdk" = { url = "https://github.com/open-feature/go-sdk.git" }
 "~/repos/go-sdk-contrib" = { url = "https://github.com/open-feature/go-sdk-contrib.git" }
 "~/repos/go-tools" = { url = "https://github.com/dominikh/go-tools.git" }
+"~/repos/go-wiki" = { url = "https://go.googlesource.com/wiki" }
 "~/repos/golangci-lint" = { url = "https://github.com/golangci/golangci-lint.git" }
 "~/repos/gosec" = { url = "https://github.com/securego/gosec.git" }
+"~/repos/govulncheck-action" = { url = "https://github.com/golang/govulncheck-action.git" }
+"~/repos/guide" = { url = "https://github.com/uber-go/guide.git" }
 "~/repos/hammerspoon" = { url = "https://github.com/Hammerspoon/hammerspoon.git" }
 "~/repos/hk" = { url = "https://github.com/sahidvelji/hk.git" }
 "~/repos/lesiw-tools" = { url = "https://github.com/lesiw/tools.git" }
@@ -45,6 +50,7 @@
 "~/repos/selene" = { url = "https://github.com/Kampfkarren/selene.git" }
 "~/repos/sigstore-rust" = { url = "https://github.com/sigstore/sigstore-rust.git" }
 "~/repos/spec" = { url = "https://github.com/open-feature/spec.git" }
+"~/repos/styleguide" = { url = "https://github.com/google/styleguide.git" }
 "~/repos/swift-argument-parser" = { url = "https://github.com/apple/swift-argument-parser.git" }
 "~/repos/talon-community" = { url = "https://github.com/talonhub/community.git" }
 "~/repos/textlint-rule-terminology" = { url = "https://github.com/sapegin/textlint-rule-terminology.git" }
@@ -52,6 +58,7 @@
 "~/repos/usage" = { url = "https://github.com/sahidvelji/usage.git" }
 "~/repos/vale-boilerplate" = { url = "https://github.com/vale-cli/vale-boilerplate.git" }
 "~/repos/weaver" = { url = "https://github.com/open-telemetry/weaver.git" }
+"~/repos/wiki" = { url = "https://github.com/golang/wiki.git" }
 "~/repos/workflows" = { url = "https://github.com/jdx/workflows.git" }
 "~/repos/yap" = { url = "https://github.com/finnvoor/yap.git" }
 "~/repos/zeg" = { url = "https://github.com/sahidvelji/zeg.git" }
