@@ -9,7 +9,7 @@ if status=$(mise bootstrap status --missing --json); then
   exit 0
 fi
 jq --raw-output \
-  --argjson settled '["absent", "applied", "current", "installed", "loaded", "set", "skipped", "tracked"]' '
+  --argjson settled '["absent", "applied", "current", "installed", "loaded", "ok", "set", "skipped", "tracked"]' '
   paths(objects | has("state")) as $path
   | getpath($path)
   | select(.state as $state | $settled | index($state) | not)
