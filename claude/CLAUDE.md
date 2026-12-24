@@ -167,16 +167,22 @@ never as a `../<repo>-<suffix>` sibling.
 
 If the first fix attempt fails or produces unexpected results,
 re-read the error output and reconsider the root cause before retrying.
-After two failed attempts at the same problem, **stop**.
-State what was tried, what failed, and ask for direction.
-Do not silently iterate.
+After two failed attempts at the same problem,
+stop and ask for direction before the next attempt
+if it would be destructive, irreversible, outward-facing
+or outside the task's scope,
+saying what was tried and what failed.
+Otherwise keep diagnosing,
+since routine reversible fixes are yours to finish.
 
 ### Sync and Branch
 
 Before starting any work, sync with remote (`git fetch origin`)
 so you're working on an up-to-date codebase.
-In shared repos, never commit directly to main —
+In shared repos (ones other people commit to),
+never commit directly to main —
 always create a branch first.
+A repo's own instructions can override this.
 
 ### Prefer Cloning Over Repeated `gh api` Calls
 
