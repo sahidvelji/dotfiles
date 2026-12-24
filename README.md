@@ -15,6 +15,7 @@ deployed into the matching dot-directory:
 | `config/`          | `~/.config`            |
 | `local/`           | `~/.local`             |
 | `claude/`          | `~/.claude`            |
+| `hammerspoon/`     | `~/.hammerspoon`       |
 | `zshenv`           | `~/.zshenv`            |
 | `config/zsh/zshrc` | `~/.config/zsh/.zshrc` |
 
