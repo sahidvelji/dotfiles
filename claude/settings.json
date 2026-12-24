@@ -19,6 +19,7 @@
   "outputStyle": "Concise",
   "editorMode": "vim",
   "autoCompactEnabled": true,
+  "autoCompactWindow": 1000000,
   "idleCompaction": false,
   "remoteControlAtStartup": true,
   "agentPushNotifEnabled": true,
