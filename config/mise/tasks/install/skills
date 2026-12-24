@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+#MISE description="Link mise's agent skill, which holds its docs, for Claude Code"
+set -euo pipefail
+# The skills.global_dirs setting names the directory.
+mise skills sync --global

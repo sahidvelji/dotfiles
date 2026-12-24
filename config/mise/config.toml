@@ -19,6 +19,10 @@ enabled = false
 [settings.github]
 credential_command = 'gh auth token --hostname "$MISE_CREDENTIAL_HOST"'
 
+# Link global skills for Claude Code only; the path is relative to $HOME.
+[settings.skills]
+global_dirs = [".claude/skills"]
+
 # Each group links every file under its root into the target and leaves
 # unmanaged files there alone, such as Claude Code's runtime state in ~/.claude.
 [dotfile_groups.config]
@@ -180,9 +184,10 @@ key = "BatteryShowPercentage"
 host = "current"
 value = true
 
-# mise cannot turn FileVault on; status and bootstrap fail while it is off.
+# mise cannot turn these on; status and bootstrap fail while either is off.
 [bootstrap.settings.macos.expect]
 filevault = true
+screen_lock = true  # password required after sleep or the screen saver
 
 # Application Firewall on, and no replies to pings or probes of closed ports.
 [bootstrap.macos.firewall]

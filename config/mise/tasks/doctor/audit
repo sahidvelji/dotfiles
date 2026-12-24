@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+#MISE description="Check the global mise tools for known vulnerabilities"
+#MISE dir="~"
+set -euo pipefail
+mise audit
