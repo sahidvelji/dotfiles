@@ -1,5 +1,9 @@
 #!/usr/bin/env bash
-#MISE description="Link mise's agent skill, which holds its docs, for Claude Code"
+#MISE description="Link the mise skill and set up the Rex skill and hook for Claude Code"
+# After brew, whose rex-app cask provides the rex command.
+#MISE wait_for=["install:brew"]
 set -euo pipefail
 # The skills.global_dirs setting names the directory.
 mise skills sync --global
+# The hook goes into claude/settings.json, where this leaves other keys alone.
+rex skill setup --agent claude

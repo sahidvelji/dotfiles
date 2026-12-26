@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+#MISE description="Check that the global mise skills and the Rex skill and hook are set up for Claude Code"
+#MISE dir="~"
+set -euo pipefail
+
+rc=0
+
+# A [skills] entry that is not fetched, or is ignored because experimental is
+# off, is left out of the list; mise only warns about it.
+warnings=$(MISE_QUIET=0 mise skills ls 2>&1 >/dev/null | grep --ignore-case 'skill' || true)
+if [[ -n $warnings ]]; then
+  echo "$warnings"
+  rc=1
+fi
+
+skills=$(mise --quiet skills ls --json | jq --raw-output '.[] | [.name, .path] | @tsv')
+while IFS=$'\t' read -r name path; do
+  [[ -n $name ]] || continue
+  if [[ ! "$HOME/.claude/skills/$name" -ef $path ]]; then
+    echo "mise skill $name: not linked to $path"
+    rc=1
+  fi
+done <<<"$skills"
+
+# rex skill status exits 0 whatever it finds, so read the states.
+problems=$(rex skill status --json | jq --raw-output '
+  .harnesses[] | select(.id == "claude") | .items[]
+  | select(.state != "current") | "rex \(.kind): \(.state)\t\(.path)"')
+if [[ -n $problems ]]; then
+  echo "$problems"
+  rc=1
+fi
+
+if ((rc == 0)); then
+  echo "skills: all current"
+else
+  echo "skills: follow any mise warning above, then run mise run install:skills" >&2
+fi
+exit "$rc"
