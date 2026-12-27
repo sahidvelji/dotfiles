@@ -355,6 +355,9 @@ because those paths have no source in the repo.
 - `claude/settings.json` — model, permission mode, editor mode, status line
 - `claude/statusline-command.sh` — the status line renderer
   that `settings.json` points at
+- `claude/skills/disk-cleanup/` — the `/disk-cleanup` skill,
+  which finds what is using disk space
+  and deletes only what you confirm
 
 Their `~/.claude` counterparts are symlinks,
 so edits to `settings.json` and the status line script
