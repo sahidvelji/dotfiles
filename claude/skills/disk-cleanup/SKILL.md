@@ -31,10 +31,8 @@ Keep the `df` output to compare against at the end.
 ## 2. Offer `mise run clean`
 
 It clears the developer tool caches.
-Check that it exists with `cd ~ && mise tasks ls | grep clean`,
-and read what it covers.
-Ask before running it, also from `~`, then scan again.
-In a repo, `clean` can be that project's own task.
+Check that it exists with `mise --cd ~ tasks info clean`.
+Ask, run it with `mise --cd ~ run clean`, then scan again.
 
 If it doesn't exist, say so and list those caches in step 3,
 using each tool's own command, such as `go clean -cache -modcache`
