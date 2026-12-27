@@ -1,20 +1,21 @@
 #!/usr/bin/env bash
-#MISE description="Clear Go's build and module caches, and those in Claude's temp folder, unless a Go build is running"
-set -uo pipefail
-if pgrep -u "$(id -u)" -x 'go|compile|link|vet|golangci-lint' >/dev/null; then
-  echo "skipped: a Go build is running; stop it and run this again" >&2
-  exit 1
-fi
-failed=0
-go clean -cache -modcache || failed=1
+#MISE description="Clear Go's build and module caches, and any that Claude sessions left in their temp folders"
+# Running builds may fail and need a rerun.
+set -euo pipefail
+go clean -cache -modcache
 
 # Claude sessions sometimes point GOCACHE or GOMODCACHE at their scratch
-# directory. Only those folders go: the scripts and results beside them stay.
+# directory. Match the file or folder Go creates, not just the name, so that a
+# cloned repo's own `gocache` package stays.
 claude_tmp="/private/tmp/claude-$(id -u)"
-if [[ -d $claude_tmp ]]; then
-  # chmod first, because Go makes the module cache read-only.
-  find "$claude_tmp" -type d -path '*/scratchpad/*' \
-    \( -name 'gocache*' -o -name 'modcache*' -o -name 'gomodcache*' \) \
-    -prune -print -exec chmod -R u+w {} \; -exec rm -rf {} + || failed=1
-fi
-exit "$failed"
+[[ -d $claude_tmp ]] || exit 0
+find "$claude_tmp" -type d -path '*/scratchpad/*' \
+  \( -name 'gocache*' -o -name 'modcache*' -o -name 'gomodcache*' \) \
+  -prune -print0 |
+  while IFS= read -r -d '' dir; do
+    [[ -f $dir/trim.txt || -d $dir/cache/download ]] || continue
+    echo "removing $dir"
+    # Go makes the module cache read-only.
+    chmod -R u+w "$dir"
+    rm -rf "$dir"
+  done

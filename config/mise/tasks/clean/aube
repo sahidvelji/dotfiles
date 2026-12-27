@@ -2,5 +2,5 @@
 #MISE description="Remove aube packages that no project uses"
 # Prune rather than delete: node_modules folders can link into aube's cache.
 set -euo pipefail
-mise x aube -- aube store prune
-mise x aube -- aube cache prune
+aube store prune
+aube cache prune

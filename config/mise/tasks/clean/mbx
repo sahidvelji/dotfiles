@@ -3,6 +3,5 @@
 # mbx only cleans up after its own builds, so an unused cache stays forever.
 # `clean` also removes the `target` links it left in each checkout.
 set -euo pipefail
-[[ -d "$HOME/Library/Caches/mbx" ]] || exit 0
-mise x mr-boxington -- mbx clean --under "$HOME"
-mise x mr-boxington -- mbx gc --max-size 0B
+mbx clean --under "$HOME"
+mbx gc --max-size 0B
