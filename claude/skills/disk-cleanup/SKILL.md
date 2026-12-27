@@ -8,7 +8,7 @@ description: Find what is using disk space on this Mac and free it, deleting onl
 Delete nothing until the user has confirmed that exact item.
 Being asked to "clean up" is a request for the list, not a confirmation.
 
-Put `timeout 30` before every scan and check.
+Put `timeout 30` before every scan.
 Exit code 124 means it timed out, not that it found nothing:
 narrow the path and say what was not measured.
 Don't put a time limit on a deletion; run it in the background instead.
@@ -61,22 +61,16 @@ What is known about the usual large items:
 
 ## 4. Delete what was confirmed
 
-First check each item for open files and for links into it:
+First check each item. The script has its own time limit:
 
 ```bash
-timeout 30 lsof +D "<full path>"  # for a single file, leave out +D
-timeout 30 fd --type symlink --hidden --no-ignore . ~/repos \
-  --exec-batch /usr/bin/stat -f '%N -> %Y' > "$TMPDIR/links.txt"
-echo "exit code: $?"
-grep --fixed-strings "<folder name>" "$TMPDIR/links.txt"
+"${CLAUDE_SKILL_DIR}/check" <path>
 ```
 
-Write the full path, because `~` doesn't expand inside quotes.
-Search links by folder name, because most are relative,
-then check where each match really points.
-Judge `lsof` by its output: it exits 1 even when all is well.
-If a file is open, ask the user to quit the app; don't stop it yourself.
-If something links to the item, say what would break and ask again.
+- `clear`: go ahead.
+- `in use`: ask the user to quit the app; don't stop it yourself.
+- `linked`: say what would break and ask again.
+- `unknown`: treat it as not safe, and say what could not be checked.
 
 Prefer the tool's own clean command, then `rm -rf` on the exact path.
 If that fails with "Permission denied" on a folder the user owns,
