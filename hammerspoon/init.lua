@@ -35,7 +35,10 @@ local function checkDiskSpace()
     hs.notify
       .new({
         title = "Disk space is low",
-        informativeText = string.format("%.0f GiB free. Stop large builds, then run: mise run clean", freeGib),
+        informativeText = string.format(
+          "%.0f GiB free. Stop large builds, then run: mise run clean. A restart clears temp files.",
+          freeGib
+        ),
         withdrawAfter = 0,
       })
       :send()

@@ -1,21 +1,4 @@
 #!/usr/bin/env bash
-#MISE description="Clear Go's build and module caches, and any that Claude sessions left in their temp folders"
-# Running builds may fail and need a rerun.
+#MISE description="Clear Go's build and module caches"
 set -euo pipefail
 go clean -cache -modcache
-
-# Claude sessions sometimes point GOCACHE or GOMODCACHE at their scratch
-# directory. Match the file or folder Go creates, not just the name, so that a
-# cloned repo's own `gocache` package stays.
-claude_tmp="/private/tmp/claude-$(id -u)"
-[[ -d $claude_tmp ]] || exit 0
-find "$claude_tmp" -type d -path '*/scratchpad/*' \
-  \( -name 'gocache*' -o -name 'modcache*' -o -name 'gomodcache*' \) \
-  -prune -print0 |
-  while IFS= read -r -d '' dir; do
-    [[ -f $dir/trim.txt || -d $dir/cache/download ]] || continue
-    echo "removing $dir"
-    # Go makes the module cache read-only.
-    chmod -R u+w "$dir"
-    rm -rf "$dir"
-  done
