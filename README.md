@@ -130,15 +130,16 @@ mise run capture                 # write this machine's repos and brews back her
 mise run clean                   # free disk space by clearing tool caches
 ```
 
-`doctor`, `update`, `install` and `capture` each run every task in their family
-and keep going past a failed step.
+Each of the last five runs every task in its family
+and keeps going past a failed step.
 `mise bootstrap` ends with `install`.
 `update:nvim` leaves the `lazy-lock.json` change for you to commit.
 `capture` is deliberately manual:
 it reads live machine state,
 so running it from a hook would let whichever machine committed last
 clobber the others.
-`clean` is manual too, because the next builds are slower while caches refill.
+`clean` is manual too, because the next builds are slower while caches refill;
+run `clean:go` alone when a Go build has filled the disk.
 Hammerspoon shows a notification when free space drops below 30 GiB.
 
 ## Day-to-day workflow

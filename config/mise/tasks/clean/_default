@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+#MISE description="Free disk space by clearing tool caches and unused versions (every clean:* task)"
+set -uo pipefail
+
+free_space() { df -h "$HOME" | awk 'NR == 2 { print $4 }'; }
+
+before="$(free_space)"
+# Not `depends`: a failing dependency kills its running siblings mid-clean.
+mise run --continue-on-error --output keep-order 'clean:*'
+status=$?
+echo "Free space: $before before, $(free_space) after"
+exit "$status"

@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+#MISE description="Remove packages cached by npx, unless one is running"
+set -euo pipefail
+if pgrep -u "$(id -u)" -f '/_npx/' >/dev/null; then
+  echo "skipped: a program started by npx is running" >&2
+  exit 1
+fi
+# npm requires --force to remove every npx package at once.
+npm cache npx rm --force

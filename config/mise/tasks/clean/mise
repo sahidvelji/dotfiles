@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+#MISE description="Remove mise tool versions that no tracked config uses"
+set -euo pipefail
+mise prune --tools --yes

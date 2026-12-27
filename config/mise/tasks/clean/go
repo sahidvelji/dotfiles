@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+#MISE description="Clear the Go build cache, unless a Go build is running"
+set -euo pipefail
+if pgrep -u "$(id -u)" -x 'go|compile|link|vet|golangci-lint' >/dev/null; then
+  echo "skipped: a Go build is running; stop it and run this again" >&2
+  exit 1
+fi
+go clean -cache
