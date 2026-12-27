@@ -57,7 +57,7 @@ login_shell = "/bin/zsh"
 [bootstrap.settings.macos.dock]
 orientation = "left"
 tilesize = 20
-mru_spaces = false  # fixed Space order — keeps Ctrl+1/2/3 stable
+mru_spaces = false  # keep Spaces in a fixed order, not by recent use
 # Pinned apps, in order — mise owns `persistent-apps`. Every path must exist
 # before a changed layout applies, so install the casks first.
 apps = [
