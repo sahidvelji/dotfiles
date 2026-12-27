@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+#MISE description="Delete the pnpm store and cache; installed projects keep their own copies"
+# Not `pnpm store prune`: pnpm is not installed globally.
+set -euo pipefail
+rm -rf "${XDG_DATA_HOME:-$HOME/.local/share}/pnpm/store" "${XDG_CACHE_HOME:-$HOME/.cache}/pnpm"
