@@ -1,0 +1,49 @@
+#!/usr/bin/env bash
+# Check whether anything still uses a file or folder, before deleting it.
+# Usage: check <path>
+# Prints "clear", or one or more lines of "in use", "linked" and "unknown".
+set -uo pipefail
+
+if (($# != 1)) || ! path=$(grealpath --canonicalize-existing -- "$1"); then
+  echo "unknown: give one path that exists, not starting with a quoted ~"
+  exit 2
+fi
+tmp=$(mktemp -d) || exit 2
+trap 'rm -rf "$tmp"' EXIT
+clear=true
+report() {
+  echo "$1"
+  clear=false
+}
+
+# lsof exits 1 whether or not it finds anything, so go by its output.
+target=("$path")
+[[ -d $path ]] && target=(+D "$path")
+timeout 15 lsof "${target[@]}" >"$tmp/open" 2>"$tmp/errors"
+status=$?
+while read -r program; do
+  report "in use: $program"
+done < <(awk 'NR > 1 { print $1 " (process " $2 ")" }' "$tmp/open" | sort --unique)
+if ((status > 1)) || [[ -s $tmp/errors ]]; then
+  report "unknown: the check for open files did not finish"
+fi
+
+# Compare each link's target both as written and fully resolved, since a link
+# can be relative or go through other links.
+if timeout 15 fd --type symlink --hidden --no-ignore --exclude /Library \
+  . "$HOME" --exec-batch /usr/bin/stat -f '%N%t%Y' >"$tmp/links" &&
+  awk -F '\t' '{ dir = $1; sub("[^/]*$", "", dir); print ($2 ~ "^/" ? "" : dir) $2 }' \
+    "$tmp/links" | tr '\n' '\0' >"$tmp/targets" &&
+  xargs -0 grealpath --canonicalize-missing --no-symlinks -- <"$tmp/targets" >"$tmp/written" &&
+  xargs -0 grealpath --canonicalize-missing -- <"$tmp/targets" >"$tmp/resolved"; then
+  while IFS=$'\t' read -r link _ written resolved; do
+    [[ $link/ == "$path"/* ]] && continue
+    if [[ $written/ == "$path"/* || $resolved/ == "$path"/* ]]; then
+      report "linked: $link"
+    fi
+  done < <(paste "$tmp/links" "$tmp/written" "$tmp/resolved")
+else
+  report "unknown: the check for links did not finish"
+fi
+
+$clear && echo "clear: no open files, and no links in ~ outside ~/Library"
