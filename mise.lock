@@ -14,14 +14,14 @@ url = "https://github.com/Kampfkarren/selene/releases/download/0.33.0/selene-0.3
 url_api = "https://api.github.com/repos/Kampfkarren/selene/releases/assets/814219491"
 
 [[tools."aqua:owenlamont/ryl"]]
-version = "0.30.1"
+version = "0.31.0"
 backend = "aqua:owenlamont/ryl"
-specifiers = ["0.30.1"]
+specifiers = ["0.31.0"]
 
 [tools."aqua:owenlamont/ryl"."platforms.macos-arm64"]
-checksum = "sha256:4967162fa22171ca1218f36f30e80524574229002678b6e61654cb9a9835542e"
-url = "https://github.com/owenlamont/ryl/releases/download/v0.30.1/ryl-aarch64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/owenlamont/ryl/releases/assets/875045837"
+checksum = "sha256:1462da2d9eab8ed00b95dcc414c2dea8548e6848946c1e3357ec420c2e89d45a"
+url = "https://github.com/owenlamont/ryl/releases/download/v0.31.0/ryl-aarch64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/owenlamont/ryl/releases/assets/934833539"
 provenance = "github-attestations"
 
 [[tools.arbitre]]
