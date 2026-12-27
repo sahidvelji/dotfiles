@@ -31,10 +31,9 @@ Keep the `df` output to compare against at the end.
 ## 2. Offer `mise run clean`
 
 It clears the developer tool caches.
-Check that it exists with `mise --cd ~ tasks info clean`.
-Ask, run it with `mise --cd ~ run clean`, then scan again.
+Ask, run it with `mise run --global clean`, then scan again.
 
-If it doesn't exist, say so and list those caches in step 3,
+If mise finds no such task, say so and list those caches in step 3,
 using each tool's own command, such as `go clean -cache -modcache`
 (only when no Go build is running),
 `brew cleanup --prune=all` or `mise prune --tools`.
