@@ -9,7 +9,8 @@ Delete nothing until the user has confirmed that exact item.
 Being asked to "clean up" is a request for the list, not a confirmation.
 
 Put `timeout 30` before every scan and check.
-If one times out, narrow the path and say what was not measured.
+Exit code 124 means it timed out, not that it found nothing:
+narrow the path and say what was not measured.
 Don't put a time limit on a deletion; run it in the background instead.
 
 ## 1. Scan
@@ -23,16 +24,21 @@ timeout 30 dust --no-progress --no-colors --no-percent-bars --full-paths \
 Run the same `dust` command on `/private/tmp/claude-$(id -u)`,
 `/Applications` and `~/.Trash`,
 then on any large folder that needs a closer look.
+If that leaves much of the used space unexplained,
+run it on `/System/Volumes/Data` too, which holds everything but macOS itself.
 Keep the `df` output to compare against at the end.
 
 ## 2. Offer `mise run clean`
 
 It clears the developer tool caches.
-Check that it exists with `mise tasks ls | grep clean`, and read what it covers.
-Ask before running it, then scan again.
+Check that it exists with `cd ~ && mise tasks ls | grep clean`,
+and read what it covers.
+Ask before running it, also from `~`, then scan again.
+In a repo, `clean` can be that project's own task.
 
 If it doesn't exist, say so and list those caches in step 3,
-using each tool's own command, such as `go clean -cache`,
+using each tool's own command, such as `go clean -cache -modcache`
+(only when no Go build is running),
 `brew cleanup --prune=all` or `mise prune --tools`.
 
 ## 3. List what else is large
@@ -52,7 +58,7 @@ What is known about the usual large items:
 | Backups, photos, downloads, repos | May be the only copy. Ask; for a repo, check for uncommitted and unpushed work. |
 | `~/Library/Application Support/*` | Mixes caches with logins, settings and history. Offer only named cache folders inside it, never the app's whole folder. |
 | Claude desktop `vm_bundles` | The virtual machine for its sandboxed sessions. It probably downloads again, but may hold session data. |
-| Chrome | `~/Library/Caches/Google/Chrome` is a cache. The profile in Application Support is not. |
+| Chrome | `~/Library/Caches/Google/Chrome` is a cache. In Application Support, the profiles (`Default`, `Profile *`) are not, but `OptGuideOnDeviceModel` looks like Chrome's on-device AI model and may download again. |
 | Swift, installed by mise | Needed. Keep it. |
 | `~/.cache/codex-runtimes` | Codex probably downloads it again. |
 
@@ -61,12 +67,17 @@ What is known about the usual large items:
 First check each item for open files and for links into it:
 
 ```bash
-timeout 30 lsof +D "<path>"
+timeout 30 lsof +D "<full path>"  # for a single file, leave out +D
 timeout 30 fd --type symlink --hidden --no-ignore . ~/repos \
-  --exec-batch /usr/bin/stat -f '%N -> %Y' | grep --fixed-strings "<path>"
+  --exec-batch /usr/bin/stat -f '%N -> %Y' > "$TMPDIR/links.txt"
+echo "exit code: $?"
+grep --fixed-strings "<folder name>" "$TMPDIR/links.txt"
 ```
 
-No output means nothing was found, unless the command timed out.
+Write the full path, because `~` doesn't expand inside quotes.
+Search links by folder name, because most are relative,
+then check where each match really points.
+Judge `lsof` by its output: it exits 1 even when all is well.
 If a file is open, ask the user to quit the app; don't stop it yourself.
 If something links to the item, say what would break and ask again.
 
