@@ -127,9 +127,10 @@ mise run doctor                  # every doctor:* check
 mise run update                  # upgrade brew, mise tools, nvim and Claude plugins
 mise run install                 # install what is missing, upgrading nothing
 mise run capture                 # write this machine's repos and brews back here
+mise run clean                   # free disk space by clearing tool caches
 ```
 
-Each of the last four runs every task in its family
+Each of the last five runs every task in its family
 and keeps going past a failed step.
 `mise bootstrap` ends with `install`.
 `update:nvim` leaves the `lazy-lock.json` change for you to commit.
@@ -137,6 +138,9 @@ and keeps going past a failed step.
 it reads live machine state,
 so running it from a hook would let whichever machine committed last
 clobber the others.
+`clean` is manual too, because the next Go builds download their modules again;
+run `clean:go` alone when a Go build has filled the disk.
+Hammerspoon shows a notification when free space drops below 30 GiB.
 
 ## Day-to-day workflow
 

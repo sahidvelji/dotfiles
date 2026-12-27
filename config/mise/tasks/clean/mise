@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+#MISE description="Remove mise tool versions that no tracked config uses, and mise's download cache"
+set -euo pipefail
+mise prune --tools --yes
+mise cache clear

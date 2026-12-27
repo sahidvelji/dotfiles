@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+#MISE description="Remove unused uv cache entries"
+set -euo pipefail
+uv cache prune

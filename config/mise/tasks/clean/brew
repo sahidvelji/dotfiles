@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+#MISE description="Remove old Homebrew versions and all cached downloads"
+set -euo pipefail
+brew cleanup --prune=all

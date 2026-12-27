@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+#MISE description="Empty the Mr. Boxington Rust build cache, including its target folders"
+# mbx only cleans up after its own builds, so an unused cache stays forever.
+# `clean` also removes the `target` links it left in each checkout.
+set -euo pipefail
+mbx clean --under "$HOME"
+mbx gc --max-size 0B

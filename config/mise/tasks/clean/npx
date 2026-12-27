@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+#MISE description="Remove packages cached by npx"
+# npm requires --force to remove every npx package at once.
+set -euo pipefail
+npm cache npx rm --force

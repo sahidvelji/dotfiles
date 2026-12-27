@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+#MISE description="Clear Go's build and module caches"
+set -euo pipefail
+go clean -cache -modcache
