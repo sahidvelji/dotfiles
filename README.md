@@ -138,7 +138,7 @@ and keeps going past a failed step.
 it reads live machine state,
 so running it from a hook would let whichever machine committed last
 clobber the others.
-`clean` is manual too, because the next builds are slower while caches refill;
+`clean` is manual too, because the next Go builds download their modules again;
 run `clean:go` alone when a Go build has filled the disk.
 Hammerspoon shows a notification when free space drops below 30 GiB.
 
