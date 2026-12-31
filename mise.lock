@@ -123,14 +123,14 @@ url = "https://github.com/JohnnyMorganz/StyLua/releases/download/v2.7.0/stylua-m
 url_api = "https://api.github.com/repos/JohnnyMorganz/StyLua/releases/assets/875066832"
 
 [[tools.tombi]]
-version = "1.12.9"
+version = "1.12.10"
 backend = "aqua:tombi-toml/tombi"
-specifiers = ["1.12.9"]
+specifiers = ["1.12.10"]
 
 [tools.tombi."platforms.macos-arm64"]
-checksum = "sha256:1dfba3ac36907f63e501713c2c7bbacd632c55ef3d29c7ab8e12801141b57bf3"
-url = "https://github.com/tombi-toml/tombi/releases/download/v1.12.9/tombi-cli-1.12.9-aarch64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/tombi-toml/tombi/releases/assets/955252258"
+checksum = "sha256:5eb6e8b18ecfb828964ec1ca51763f6039a760768bdbcc1c458b2b4efd3f183e"
+url = "https://github.com/tombi-toml/tombi/releases/download/v1.12.10/tombi-cli-1.12.10-aarch64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/tombi-toml/tombi/releases/assets/958006593"
 provenance = "github-attestations"
 
 [[tools.typos]]
